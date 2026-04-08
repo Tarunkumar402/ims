@@ -1,0 +1,11 @@
+<div class="form-box">
+  <h2>Create Student</h2>
+
+  <form>
+    <input type="text" placeholder="Name" [(ngModel)]="student.name" name="name">
+    <input type="number" placeholder="Age" [(ngModel)]="student.age" name="age">
+    <input type="text" placeholder="Class" [(ngModel)]="student.class" name="class">
+
+    <button type="button" (click)="addStudent()">Submit</button>
+  </form>
+</div>

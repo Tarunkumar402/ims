@@ -1,16 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from '../api.service';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html'
+  templateUrl: './dashboard.component.html',
+  styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
 
-  constructor(private router: Router) {}
+  students: any = [];
+
+  constructor(private api: ApiService, private router: Router) {}
+
+  ngOnInit() {
+    this.loadStudents();
+  }
+
+  loadStudents() {
+    this.api.getStudents().subscribe((res: any) => {
+      this.students = res;
+    });
+  }
+
+  deleteStudent(id: any) {
+    this.api.deleteStudent(id).subscribe(() => {
+      alert('Deleted');
+      this.loadStudents(); // refresh table
+    });
+  }
 
   logout() {
-    // for now just reload dashboard (no login system)
-    this.router.navigate(['/dashboard']);
+    localStorage.removeItem('token');
+    this.router.navigate(['/']);
   }
+
 }

@@ -1,21 +1,23 @@
-<form (ngSubmit)="login()">
+<div style="display:flex; justify-content:center; margin-top:100px;">
+  <form [formGroup]="loginForm" (ngSubmit)="login()" style="width:300px;">
 
-  <input 
-    type="email" 
-    [(ngModel)]="user.email" 
-    name="email" 
-    placeholder="Email"
-  >
+    <h2>Login</h2>
 
-  <input 
-    type="password" 
-    [(ngModel)]="user.password" 
-    name="password" 
-    placeholder="Password"
-  >
+    <div>
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+    </div>
 
-  <button type="submit">Login</button>
+    <br>
 
-</form>
+    <div>
+      <label>Password</label>
+      <input type="password" formControlName="password" />
+    </div>
 
-<p style="color:red">{{error}}</p>
+    <br>
+
+    <button type="submit">Login</button>
+
+  </form>
+</div>

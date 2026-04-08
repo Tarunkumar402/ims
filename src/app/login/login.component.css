@@ -1,0 +1,33 @@
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #4f46e5;
+}
+
+.login-card {
+  width: 300px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.form-group {
+  margin: 10px 0;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+}
+
+.login-btn {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  background: blue;
+  color: white;
+  border: none;
+}

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -8,37 +8,29 @@ import { AuthService } from '../auth.service';
 })
 export class LoginComponent {
 
-  // default values (auto-filled)
-  user = {
-    email: 'eve.holt@reqres.in',
-    password: 'cityslicka'
-  };
+  loginForm: FormGroup;
 
-  error = '';
-
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private fb: FormBuilder, private router: Router) {
+    this.loginForm = this.fb.group({
+      email: [''],
+      password: ['']
+    });
+  }
 
   login() {
-    console.log("Login button clicked");
+    console.log(this.loginForm.value);
 
-    // use form values (IMPORTANT)
-    this.auth.login(this.user).subscribe({
-      
-      next: (res: any) => {
-        console.log("SUCCESS:", res);
+    // 👉 simple check (fake login)
+    if (this.loginForm.value.email && this.loginForm.value.password) {
 
-        // store token
-        localStorage.setItem('token', res.token);
+      // save token (fake)
+      localStorage.setItem('token', '12345');
 
-        // navigate to dashboard
-        this.router.navigate(['/dashboard']);
-      },
+      // 👉 navigate to dashboard
+      this.router.navigate(['/dashboard']);
 
-      error: (err) => {
-        console.log("ERROR:", err);
-        this.error = 'Invalid Email or Password';
-      }
-
-    });
+    } else {
+      alert('Enter email & password');
+    }
   }
 }

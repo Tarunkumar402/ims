@@ -1,20 +1,64 @@
-<div style="display:flex">
+<div class="container-fluid">
 
-  <!-- Sidebar -->
-  <div style="width:200px; background:#eee; padding:10px">
-    <h3>Menu</h3>
+  <div class="row">
 
-    <p><a routerLink="/dashboard">Home</a></p>
-    <p><a routerLink="/create">Create Student</a></p>
-    <p><a routerLink="/students">All Students</a></p>
+    <!-- Sidebar -->
+    <div class="col-md-3 bg-dark text-white vh-100 p-3">
 
-    <button (click)="logout()">Logout</button>
-  </div>
+      <h3>IMS</h3>
 
-  <!-- Content -->
-  <div style="padding:20px">
-    <h2>Dashboard</h2>
-    <p>Welcome to Institute Management System</p>
+      <button class="btn btn-light w-100 mb-2" (click)="loadStudents()">
+        All Students
+      </button>
+
+      <button class="btn btn-danger w-100" (click)="logout()">
+        Logout
+      </button>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 p-4">
+
+      <h2>All Students</h2>
+
+      <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Mobile</th>
+            <th>Batch</th>
+            <th>From</th>
+            <th>Company</th>
+            <th>Package</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let s of students">
+            <td>{{s.name}}</td>
+            <td>{{s.gender}}</td>
+            <td>{{s.mobile}}</td>
+            <td>{{s.batch | date:'yyyy-MMMM-dd'}}</td>
+            <td>{{s.address?.district}} - {{s.address?.state}}</td>
+            <td>{{s.company?.name}}</td>
+            <td>{{s.company?.package}}</td>
+
+            <td>
+              <button class="btn btn-danger btn-sm" (click)="deleteStudent(s.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
   </div>
 
 </div>
